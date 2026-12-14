@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quadleo Techno Solutions | Web, App &amp; Software Development in Calicut, Kerala</title>
   <meta name="description" content="Quadleo builds websites, ecommerce stores, custom software and mobile apps, and runs the hosting, SEO and branding behind them. UL CyberPark, Kozhikode.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#07051a">
   <meta property="og:title" content="Quadleo Techno Solutions — Beyond Innovation">
   <meta property="og:description" content="Websites, apps, custom software, cloud and growth marketing from Calicut, Kerala.">
   <meta property="og:type" content="website">
@@ -34,7 +34,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav__end">
-      <a class="nav__link" href="https://wa.me/917012733393" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn--ghost btn--sm" href="#contact">Contact us</a>
       <a class="btn btn--dark btn--sm" href="#contact">Start a project</a>
     </div>
     <button class="nav__burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
@@ -51,37 +51,24 @@
 
 <main id="main">
 
-<!-- ================= HERO : card stack opens into a full-bleed panel ================= -->
+<!-- ================= HERO : launch hero over a flowing mesh gradient ================= -->
 <section class="hero" id="home" data-hero>
   <div class="hero__pin">
+    <canvas class="hero__mesh" data-mesh aria-hidden="true"></canvas>
     <div class="wrap hero__copy" data-hero-copy>
-      <p class="kicker"><span class="kicker__dot"></span>Web, app &amp; software studio · Kozhikode, Kerala</p>
+      <p class="hero__badge"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z" fill="currentColor"/><path d="M13 1l.6 1.4L15 3l-1.4.6L13 5l-.6-1.4L11 3l1.4-.6z" fill="currentColor" opacity=".7"/></svg>Web, app &amp; software studio · Kozhikode, Kerala</p>
       <h1 class="hero__title">
         <span class="line"><span>Websites, apps and software</span></span>
-        <span class="line"><span>that grow your business</span></span>
+        <span class="line"><span>that grow your business.</span></span>
       </h1>
       <p class="hero__lead">Six services under one roof — design, development, ecommerce, cloud, marketing and branding — for 200+ projects across five countries.</p>
       <div class="hero__actions">
-        <a class="btn btn--violet" href="#contact">Start a project</a>
-        <a class="btn btn--ghost" href="#services">See our services</a>
+        <a class="btn btn--light" href="#contact">Start a project <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--glass" href="#services">See our services</a>
       </div>
+      <p class="hero__note">200+ projects · Clients in five countries · UL CyberPark, Kozhikode</p>
     </div>
-
-    <div class="deck" data-deck aria-hidden="false">
-      <div class="deck__back deck__back--1" aria-hidden="true"></div>
-      <div class="deck__back deck__back--2" aria-hidden="true"></div>
-      <div class="deck__front" data-deck-front>
-        <img src="assets/img/hero-image.webp" alt="The Quadleo studio floor at UL CyberPark: six desks with monitors and laptops, seen from above" width="2816" height="1536" data-deck-img>
-        <div class="deck__shade"></div>
-        <div class="deck__ui">
-          <span class="tag tag--live"><i></i>System status <b>Optimal</b></span>
-          <span class="tag"><b class="tag__grade">A++</b> Code quality</span>
-          <span class="tag">Concept &amp; Strategy</span>
-          <span class="tag">Design &amp; Prototyping</span>
-        </div>
-        <p class="deck__word">Beyond<br>Innovation</p>
-      </div>
-    </div>
+    <span class="hero__scroll" aria-hidden="true"></span>
   </div>
 </section>
 
@@ -279,7 +266,7 @@
         <div class="feat__media">
           <div class="svc__vis vis-brand" aria-hidden="true">
             <div class="spec"><span class="spec__aa">Aa</span><span class="spec__meta">Geist · 300–700</span></div>
-            <div class="swatch-row"><i style="--c:#0f0b1f"></i><i style="--c:#6c3cf4"></i><i style="--c:#f062aa"></i><i style="--c:#fb8a3c"></i><i style="--c:#5a5ff0"></i></div>
+            <div class="swatch-row"><i style="--c:#15131c"></i><i style="--c:#2e1f86"></i><i style="--c:#5b3fd6"></i><i style="--c:#a898f2"></i><i style="--c:#e9e6f4"></i></div>
             <div class="mark"><img src="assets/img/logo.svg" alt="" width="160" height="35"></div>
           </div>
         <div class="sticker sticker--a" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6L20 9.4l-4 4 1 5.6-5-2.8-5 2.8 1-5.6-4-4 5.4-.8z"/></svg></i><span><b>Brand kit ready</b><small>Logo, colour &amp; type</small></span></div>
@@ -328,49 +315,77 @@
   <div class="wrap">
     <div class="head head--center">
       <p class="kicker">Our portfolio</p>
-      <h2 id="products-h">Products we built, ship and run</h2>
+      <h2 id="products-h">Products we <span class="grad-text">built, ship and run</span></h2>
     </div>
-    <div class="pcards">
-      <a class="pcard" href="https://billerq.com/" target="_blank" rel="noopener">
-        <span class="pcard__title">Billing &amp; CRM for subscription businesses</span>
-        <span class="pcard__body">
-          <span class="pcard__tag">BillerQ</span>
-          <span class="pcard__img"><img src="assets/img/product-billerq.webp" alt="BillerQ dashboard on a laptop with the mobile app beside it" loading="lazy"></span>
-          <span class="pcard__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p1g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6dcff"/></linearGradient><linearGradient id="p1g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2742a"/></linearGradient><linearGradient id="p1g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e0"/><stop offset="1" stop-color="#e0418f"/></linearGradient><linearGradient id="p1g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#4a1fc4"/></linearGradient></defs><g transform="rotate(12 50 50)"><path d="M28 14h44v70l-7-5-7.5 5-7.5-5-7.5 5-7.5-5-7 5z" fill="#4a1fc4" transform="translate(4 4)" opacity=".35"/><path d="M28 14h44v70l-7-5-7.5 5-7.5-5-7.5 5-7.5-5-7 5z" fill="url(#p1g1)"/><rect x="36" y="26" width="28" height="5" rx="2.5" fill="#6c3cf4"/><rect x="36" y="37" width="20" height="4" rx="2" fill="#c9b8ff"/><rect x="36" y="46" width="24" height="4" rx="2" fill="#c9b8ff"/><rect x="36" y="58" width="28" height="7" rx="3.5" fill="#f062aa"/></g><circle cx="74" cy="72" r="14" fill="url(#p1g2)"/><circle cx="74" cy="72" r="9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg></span>
-          <span class="pcard__num">01</span>
-          <span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </span>
-      </a>
-      <a class="pcard" href="https://2ndvahan.com/" target="_blank" rel="noopener">
-        <span class="pcard__title">Dealer management for used vehicles</span>
-        <span class="pcard__body">
-          <span class="pcard__tag">2ndVahan</span>
-          <span class="pcard__img"><img src="assets/img/product-2ndvahan.webp" alt="2ndVahan dealer dashboard and mobile app" loading="lazy"></span>
-          <span class="pcard__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p2g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6dcff"/></linearGradient><linearGradient id="p2g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2742a"/></linearGradient><linearGradient id="p2g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e0"/><stop offset="1" stop-color="#e0418f"/></linearGradient><linearGradient id="p2g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#4a1fc4"/></linearGradient></defs><g transform="rotate(-10 50 50)"><path d="M18 62 l6-16 c2-6 6-9 12-9 h26 c6 0 10 3 13 8 l7 12 c4 1 6 4 6 8 v5 h-70 v-4 c0-2 0-3 0-4z" fill="url(#p2g4)"/><path d="M34 41 h28 l8 13 h-42z" fill="url(#p2g1)"/><path d="M47 41 v13" stroke="#4a1fc4" stroke-width="2"/><circle cx="32" cy="74" r="9" fill="#1d1146"/><circle cx="32" cy="74" r="4" fill="url(#p2g2)"/><circle cx="72" cy="74" r="9" fill="#1d1146"/><circle cx="72" cy="74" r="4" fill="url(#p2g2)"/><rect x="82" y="60" width="6" height="4" rx="2" fill="#ffd27a"/></g></svg></span>
-          <span class="pcard__num">02</span>
-          <span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </span>
-      </a>
-      <a class="pcard" href="#contact">
-        <span class="pcard__title">Staffing and compliance for healthcare</span>
-        <span class="pcard__body">
-          <span class="pcard__tag">Healthcare HR</span>
-          <span class="pcard__img"><img src="assets/img/product-healthcare-hr.webp" alt="Healthcare HR workforce app screens" loading="lazy"></span>
-          <span class="pcard__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p3g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6dcff"/></linearGradient><linearGradient id="p3g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2742a"/></linearGradient><linearGradient id="p3g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e0"/><stop offset="1" stop-color="#e0418f"/></linearGradient><linearGradient id="p3g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#4a1fc4"/></linearGradient></defs><g transform="rotate(10 50 50)"><path d="M50 12 l30 10 v24 c0 20-13 34-30 42 c-17-8-30-22-30-42 v-24z" fill="#1d1146" opacity=".3" transform="translate(4 4)"/><path d="M50 12 l30 10 v24 c0 20-13 34-30 42 c-17-8-30-22-30-42 v-24z" fill="url(#p3g1)"/><path d="M50 66 c-14-9-17-16-13-23 c4-5 10-4 13 1 c3-5 9-6 13-1 c4 7 1 14-13 23z" fill="url(#p3g3)"/><path d="M44 46 h12 M50 40 v12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g></svg></span>
-          <span class="pcard__num">03</span>
-          <span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </span>
-      </a>
-      <a class="pcard" href="#contact">
-        <span class="pcard__title">Registration and QR ticketing for events</span>
-        <span class="pcard__body">
-          <span class="pcard__tag">Event Ticketing</span>
-          <span class="pcard__img"><img src="assets/img/product-event.webp" alt="QR-coded conference badges at an event registration desk" loading="lazy"></span>
-          <span class="pcard__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p4g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6dcff"/></linearGradient><linearGradient id="p4g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2742a"/></linearGradient><linearGradient id="p4g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e0"/><stop offset="1" stop-color="#e0418f"/></linearGradient><linearGradient id="p4g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#4a1fc4"/></linearGradient></defs><g transform="rotate(-14 50 50)"><path d="M14 32 h72 v10 a8 8 0 0 0 0 16 v10 h-72 v-10 a8 8 0 0 0 0-16z" fill="#1d1146" opacity=".3" transform="translate(4 4)"/><path d="M14 32 h72 v10 a8 8 0 0 0 0 16 v10 h-72 v-10 a8 8 0 0 0 0-16z" fill="url(#p4g4)"/><path d="M62 34 v32" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 3"/><rect x="24" y="40" width="20" height="20" rx="3" fill="#fff"/><g fill="#1d1146"><rect x="27" y="43" width="5" height="5"/><rect x="36" y="43" width="5" height="5"/><rect x="27" y="52" width="5" height="5"/><rect x="35" y="51" width="3" height="3"/><rect x="38" y="54" width="3" height="3"/></g><circle cx="74" cy="50" r="6" fill="url(#p4g2)"/></g></svg></span>
-          <span class="pcard__num">04</span>
-          <span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </span>
-      </a>
+    <div class="prods" data-prods>
+      <article class="prod prod--billerq is-open" data-prod>
+        <button class="prod__tab" type="button" aria-expanded="true" aria-controls="prod-billerq">
+          <span class="prod__n">01</span>
+          <span class="prod__name">BillerQ</span>
+          <span class="prod__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p1g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6dcff"/></linearGradient><linearGradient id="p1g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2742a"/></linearGradient><linearGradient id="p1g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e0"/><stop offset="1" stop-color="#e0418f"/></linearGradient><linearGradient id="p1g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#4a1fc4"/></linearGradient></defs><g transform="rotate(12 50 50)"><path d="M28 14h44v70l-7-5-7.5 5-7.5-5-7.5 5-7.5-5-7 5z" fill="#4a1fc4" transform="translate(4 4)" opacity=".35"/><path d="M28 14h44v70l-7-5-7.5 5-7.5-5-7.5 5-7.5-5-7 5z" fill="url(#p1g1)"/><rect x="36" y="26" width="28" height="5" rx="2.5" fill="#6c3cf4"/><rect x="36" y="37" width="20" height="4" rx="2" fill="#c9b8ff"/><rect x="36" y="46" width="24" height="4" rx="2" fill="#c9b8ff"/><rect x="36" y="58" width="28" height="7" rx="3.5" fill="#f062aa"/></g><circle cx="74" cy="72" r="14" fill="url(#p1g2)"/><circle cx="74" cy="72" r="9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg></span>
+        </button>
+        <div class="prod__panel" id="prod-billerq">
+          <div class="prod__copy">
+            <p class="prod__big"><span>01</span> BillerQ</p>
+            <h3>Billing &amp; CRM for subscription businesses</h3>
+            <p class="prod__desc">Invoices, renewals and customer records in one place, on the web and on the phone.</p>
+            <ul class="prod__chips"><li>Billing</li><li>CRM</li><li>Web &amp; mobile</li></ul>
+            <a class="prod__cta" href="https://billerq.com/" target="_blank" rel="noopener">Visit billerq.com <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <figure class="prod__shot"><img src="assets/img/product-billerq.webp" alt="BillerQ dashboard on a laptop with the mobile app beside it" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="prod prod--vahan" data-prod>
+        <button class="prod__tab" type="button" aria-expanded="false" aria-controls="prod-vahan">
+          <span class="prod__n">02</span>
+          <span class="prod__name">2ndVahan</span>
+          <span class="prod__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p2g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6dcff"/></linearGradient><linearGradient id="p2g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2742a"/></linearGradient><linearGradient id="p2g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e0"/><stop offset="1" stop-color="#e0418f"/></linearGradient><linearGradient id="p2g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#4a1fc4"/></linearGradient></defs><g transform="rotate(-10 50 50)"><path d="M18 62 l6-16 c2-6 6-9 12-9 h26 c6 0 10 3 13 8 l7 12 c4 1 6 4 6 8 v5 h-70 v-4 c0-2 0-3 0-4z" fill="url(#p2g4)"/><path d="M34 41 h28 l8 13 h-42z" fill="url(#p2g1)"/><path d="M47 41 v13" stroke="#4a1fc4" stroke-width="2"/><circle cx="32" cy="74" r="9" fill="#1d1146"/><circle cx="32" cy="74" r="4" fill="url(#p2g2)"/><circle cx="72" cy="74" r="9" fill="#1d1146"/><circle cx="72" cy="74" r="4" fill="url(#p2g2)"/><rect x="82" y="60" width="6" height="4" rx="2" fill="#ffd27a"/></g></svg></span>
+        </button>
+        <div class="prod__panel" id="prod-vahan">
+          <div class="prod__copy">
+            <p class="prod__big"><span>02</span> 2ndVahan</p>
+            <h3>Dealer management for used vehicles</h3>
+            <p class="prod__desc">Stock, leads and sales for used-vehicle dealers, from the showroom desk or the yard.</p>
+            <ul class="prod__chips"><li>Dealers</li><li>Stock</li><li>Web &amp; mobile</li></ul>
+            <a class="prod__cta" href="https://2ndvahan.com/" target="_blank" rel="noopener">Visit 2ndvahan.com <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <figure class="prod__shot"><img src="assets/img/product-2ndvahan.webp" alt="2ndVahan dealer dashboard and mobile app" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="prod prod--health" data-prod>
+        <button class="prod__tab" type="button" aria-expanded="false" aria-controls="prod-health">
+          <span class="prod__n">03</span>
+          <span class="prod__name">Healthcare HR</span>
+          <span class="prod__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p3g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6dcff"/></linearGradient><linearGradient id="p3g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2742a"/></linearGradient><linearGradient id="p3g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e0"/><stop offset="1" stop-color="#e0418f"/></linearGradient><linearGradient id="p3g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#4a1fc4"/></linearGradient></defs><g transform="rotate(10 50 50)"><path d="M50 12 l30 10 v24 c0 20-13 34-30 42 c-17-8-30-22-30-42 v-24z" fill="#1d1146" opacity=".3" transform="translate(4 4)"/><path d="M50 12 l30 10 v24 c0 20-13 34-30 42 c-17-8-30-22-30-42 v-24z" fill="url(#p3g1)"/><path d="M50 66 c-14-9-17-16-13-23 c4-5 10-4 13 1 c3-5 9-6 13-1 c4 7 1 14-13 23z" fill="url(#p3g3)"/><path d="M44 46 h12 M50 40 v12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g></svg></span>
+        </button>
+        <div class="prod__panel" id="prod-health">
+          <div class="prod__copy">
+            <p class="prod__big"><span>03</span> Healthcare HR</p>
+            <h3>Staffing and compliance for healthcare</h3>
+            <p class="prod__desc">Rosters, staff records and compliance checks for hospitals and clinics.</p>
+            <ul class="prod__chips"><li>Staffing</li><li>Compliance</li><li>Mobile app</li></ul>
+            <a class="prod__cta" href="#contact">Ask for a demo <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <figure class="prod__shot"><img src="assets/img/product-healthcare-hr.webp" alt="Healthcare HR workforce app screens" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="prod prod--events" data-prod>
+        <button class="prod__tab" type="button" aria-expanded="false" aria-controls="prod-events">
+          <span class="prod__n">04</span>
+          <span class="prod__name">Event Ticketing</span>
+          <span class="prod__ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="p4g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6dcff"/></linearGradient><linearGradient id="p4g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2742a"/></linearGradient><linearGradient id="p4g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e0"/><stop offset="1" stop-color="#e0418f"/></linearGradient><linearGradient id="p4g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#4a1fc4"/></linearGradient></defs><g transform="rotate(-14 50 50)"><path d="M14 32 h72 v10 a8 8 0 0 0 0 16 v10 h-72 v-10 a8 8 0 0 0 0-16z" fill="#1d1146" opacity=".3" transform="translate(4 4)"/><path d="M14 32 h72 v10 a8 8 0 0 0 0 16 v10 h-72 v-10 a8 8 0 0 0 0-16z" fill="url(#p4g4)"/><path d="M62 34 v32" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 3"/><rect x="24" y="40" width="20" height="20" rx="3" fill="#fff"/><g fill="#1d1146"><rect x="27" y="43" width="5" height="5"/><rect x="36" y="43" width="5" height="5"/><rect x="27" y="52" width="5" height="5"/><rect x="35" y="51" width="3" height="3"/><rect x="38" y="54" width="3" height="3"/></g><circle cx="74" cy="50" r="6" fill="url(#p4g2)"/></g></svg></span>
+        </button>
+        <div class="prod__panel" id="prod-events">
+          <div class="prod__copy">
+            <p class="prod__big"><span>04</span> Event Ticketing</p>
+            <h3>Registration and QR ticketing for events</h3>
+            <p class="prod__desc">Sign-ups, QR tickets and badge check-in for conferences and events.</p>
+            <ul class="prod__chips"><li>Registration</li><li>QR tickets</li><li>Check-in</li></ul>
+            <a class="prod__cta" href="#contact">Ask for a demo <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+          <figure class="prod__shot"><img src="assets/img/product-event.webp" alt="QR-coded conference badges at an event registration desk" loading="lazy"></figure>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -552,51 +567,61 @@
 
 <!-- ================= FAQ ================= -->
 <section class="faq" aria-labelledby="faq-h">
-  <div class="wrap wrap--narrow">
-    <div class="head head--center">
-      <h2 id="faq-h">Frequently asked questions</h2>
-    </div>
-    <div class="acc">
+  <div class="wrap">
+    <div class="faq__grid">
+      <div class="faq__side">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-h">Frequently asked <span class="grad-text">questions</span></h2>
+        <p class="faq__lede">Pick a question and we'll answer it here. Can't find yours? Ask us directly.</p>
+        <div class="faq__ask">
+          <div class="faq__bubbles" aria-hidden="true"><span>Hi! 👋</span><span>How can we help?</span></div>
+          <div class="faq__btns">
+            <a class="btn btn--violet" href="https://wa.me/917012733393" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 16.4c-1.4 0-2.8-.4-4-1.1l-.3-.2-2.7.7.7-2.6-.2-.3A7.4 7.4 0 1 1 12 19.4zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.3-.2z"/></svg> Chat on WhatsApp</a>
+            <a class="btn btn--ghost" href="mailto:info@quadleo.com"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> Email us</a>
+          </div>
+        </div>
+      </div>
+      <div class="acc">
       <details>
-        <summary>Where is Quadleo based, and do you work with clients abroad?</summary>
-        <div class="acc__body"><p>Our office is on the 2nd floor of the Kerala Startup Mission Center at UL CyberPark, Kozhikode. We work with clients across India and abroad, including the UAE, Ireland, Brunei and Cameroon.</p></div>
+        <summary><span class="acc__n">01</span><span class="acc__q">Where is Quadleo based, and do you work with clients abroad?</span><span class="acc__plus" aria-hidden="true"></span></summary>
+        <div class="acc__body"><div class="acc__reply"><span class="acc__av" aria-hidden="true">Q</span><div class="acc__bubble"><span class="acc__typing" aria-hidden="true"><i></i><i></i><i></i></span><p>Our office is on the 2nd floor of the Kerala Startup Mission Center at UL CyberPark, Kozhikode. We work with clients across India and abroad, including the UAE, Ireland, Brunei and Cameroon.</p></div></div></div>
       </details>
       <details>
-        <summary>Which ecommerce platforms do you build on?</summary>
-        <div class="acc__body"><p>WooCommerce, Magento, Shopify and fully custom stores, with CMS work on WordPress, OpenCart and Drupal. We also build marketplaces, subscription systems, payment gateway integrations and inventory and order management.</p></div>
+        <summary><span class="acc__n">02</span><span class="acc__q">Which ecommerce platforms do you build on?</span><span class="acc__plus" aria-hidden="true"></span></summary>
+        <div class="acc__body"><div class="acc__reply"><span class="acc__av" aria-hidden="true">Q</span><div class="acc__bubble"><span class="acc__typing" aria-hidden="true"><i></i><i></i><i></i></span><p>WooCommerce, Magento, Shopify and fully custom stores, with CMS work on WordPress, OpenCart and Drupal. We also build marketplaces, subscription systems, payment gateway integrations and inventory and order management.</p></div></div></div>
       </details>
       <details>
-        <summary>Can you build a mobile app alongside our web platform?</summary>
-        <div class="acc__body"><p>Yes. We build Android, iOS and hybrid apps, and connect them to your CRM, ERP or SaaS backend through our own APIs and integrations.</p></div>
+        <summary><span class="acc__n">03</span><span class="acc__q">Can you build a mobile app alongside our web platform?</span><span class="acc__plus" aria-hidden="true"></span></summary>
+        <div class="acc__body"><div class="acc__reply"><span class="acc__av" aria-hidden="true">Q</span><div class="acc__bubble"><span class="acc__typing" aria-hidden="true"><i></i><i></i><i></i></span><p>Yes. We build Android, iOS and hybrid apps, and connect them to your CRM, ERP or SaaS backend through our own APIs and integrations.</p></div></div></div>
       </details>
       <details>
-        <summary>Do you host and look after the site after launch?</summary>
-        <div class="acc__body"><p>We set up cloud hosting on AWS, Google Cloud or Azure, run CI/CD pipelines, handle backups, recovery and security hardening, and monitor servers 24/7.</p></div>
+        <summary><span class="acc__n">04</span><span class="acc__q">Do you host and look after the site after launch?</span><span class="acc__plus" aria-hidden="true"></span></summary>
+        <div class="acc__body"><div class="acc__reply"><span class="acc__av" aria-hidden="true">Q</span><div class="acc__bubble"><span class="acc__typing" aria-hidden="true"><i></i><i></i><i></i></span><p>We set up cloud hosting on AWS, Google Cloud or Azure, run CI/CD pipelines, handle backups, recovery and security hardening, and monitor servers 24/7.</p></div></div></div>
       </details>
       <details>
-        <summary>What products does Quadleo offer ready-made?</summary>
-        <div class="acc__body"><p>BillerQ for billing and CRM, 2ndVahan for vehicle dealers and Cablenine for cable operators, plus our Healthcare HR and Event Ticketing systems, each customisable for your business.</p></div>
+        <summary><span class="acc__n">05</span><span class="acc__q">What products does Quadleo offer ready-made?</span><span class="acc__plus" aria-hidden="true"></span></summary>
+        <div class="acc__body"><div class="acc__reply"><span class="acc__av" aria-hidden="true">Q</span><div class="acc__bubble"><span class="acc__typing" aria-hidden="true"><i></i><i></i><i></i></span><p>BillerQ for billing and CRM, 2ndVahan for vehicle dealers and Cablenine for cable operators, plus our Healthcare HR and Event Ticketing systems, each customisable for your business.</p></div></div></div>
       </details>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ================= CONTACT : card grows into place ================= -->
 <section class="contact" id="contact" aria-labelledby="contact-h" data-grow>
-  <div class="wrap">
-    <div class="cta" data-grow-card>
+  <div class="cta" data-grow-card>
+    <div class="cta__glow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap cta__inner">
       <div class="cta__copy">
-        <p class="kicker kicker--light">Let's talk</p>
-        <h2 id="contact-h">Let's create something extraordinary</h2>
-        <p>Whether you have a question or just want to say hi, our inbox is open.</p>
-        <ul class="cta__info">
-          <li><small>Visit</small>Kerala Startup Mission Center, UL CyberPark, Kozhikode</li>
-          <li><small>Email</small><a href="mailto:info@quadleo.com">info@quadleo.com</a></li>
-          <li><small>Call</small><a href="tel:+917012733393">+91 70127 33393</a></li>
-        </ul>
+        <p class="cta__badge"><span></span>Let's talk</p>
+        <h2 id="contact-h">Let's create something <span class="cta__grad">extraordinary</span></h2>
+        <p class="cta__lede">Whether you have a question or just want to say hi, our inbox is open. Pick the way that suits you.</p>
+        <div class="ctiles"><a class="ctile ctile--mail" href="mailto:info@quadleo.com"><span class="ctile__ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><small>Email</small><b>info@quadleo.com</b><i class="ctile__go" aria-hidden="true">↗</i></a><a class="ctile ctile--call" href="tel:+917012733393"><span class="ctile__ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 3.5l3 .5 1.2 4-2 1.5a12 12 0 0 0 5.8 5.8l1.5-2 4 1.2.5 3c-.2 1.2-1.2 2-2.5 2C10.5 19.5 4.5 13.5 4.5 6c0-1.3.8-2.3 2-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><small>Call</small><b>+91 70127 33393</b><i class="ctile__go" aria-hidden="true">↗</i></a><a class="ctile ctile--wa" href="https://wa.me/917012733393" target="_blank" rel="noopener"><span class="ctile__ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 16.4c-1.4 0-2.8-.4-4-1.1l-.3-.2-2.7.7.7-2.6-.2-.3A7.4 7.4 0 1 1 12 19.4zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.3-.2z"/></svg></span><small>WhatsApp</small><b>Chat with us</b><i class="ctile__go" aria-hidden="true">↗</i></a><div class="ctile ctile--pin"><span class="ctile__ico"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><small>Visit</small><b>UL CyberPark, Kozhikode</b></div></div>
+        <p class="cta__addr">Kerala Startup Mission Center, UL CyberPark, Kozhikode</p>
       </div>
       <!-- Posts to the existing mail/form.php handler on quadleo.com (same field names) -->
       <form class="form" action="mail/form.php" method="post" id="contact-form" novalidate>
+        <div class="form__head"><p class="form__title">Start a project</p><p class="form__note">Tell us what you need and we will get back to you.</p></div>
         <div class="form__row">
           <label class="field"><span>First name</span><input name="first_name" required maxlength="50" autocomplete="given-name"><em class="err"></em></label>
           <label class="field"><span>Last name</span><input name="last_name" required maxlength="50" autocomplete="family-name"><em class="err"></em></label>
@@ -605,16 +630,7 @@
           <label class="field"><span>Phone number</span><input name="form_phone" type="tel" required maxlength="10" inputmode="numeric" pattern="[0-9]{10}" autocomplete="tel-national"><em class="err"></em></label>
           <label class="field"><span>Email address</span><input name="form_email" type="email" required maxlength="100" autocomplete="email"><em class="err"></em></label>
         </div>
-        <label class="field"><span>Which service do you need?</span>
-          <select name="form_service">
-            <option>Website design &amp; development</option>
-            <option>Ecommerce, CMS &amp; platforms</option>
-            <option>Custom software &amp; mobile apps</option>
-            <option>Cloud hosting &amp; DevOps</option>
-            <option>Digital marketing &amp; SEO</option>
-            <option>Design &amp; branding</option>
-          </select>
-        </label>
+        <fieldset class="chips"><legend>Which service do you need?</legend><label class="chip"><input type="radio" name="form_service" value="Website design &amp; development" checked><span>Website design &amp; development</span></label><label class="chip"><input type="radio" name="form_service" value="Ecommerce, CMS &amp; platforms"><span>Ecommerce, CMS &amp; platforms</span></label><label class="chip"><input type="radio" name="form_service" value="Custom software &amp; mobile apps"><span>Custom software &amp; mobile apps</span></label><label class="chip"><input type="radio" name="form_service" value="Cloud hosting &amp; DevOps"><span>Cloud hosting &amp; DevOps</span></label><label class="chip"><input type="radio" name="form_service" value="Digital marketing &amp; SEO"><span>Digital marketing &amp; SEO</span></label><label class="chip"><input type="radio" name="form_service" value="Design &amp; branding"><span>Design &amp; branding</span></label></fieldset>
         <label class="field"><span>Tell us about your project</span><textarea name="form_message" rows="3" required maxlength="500"></textarea><em class="err"></em></label>
         <div class="form__row form__row--captcha">
           <label class="field"><span>Security code</span><input name="form_captcha" required maxlength="5" inputmode="numeric" autocomplete="off"><em class="err"></em></label>
@@ -622,7 +638,7 @@
         </div>
         <input type="hidden" name="form_botcheck" value="">
         <input type="hidden" name="prefix" value="form_">
-        <button class="btn btn--dark btn--full" type="submit">Send message</button>
+        <button class="btn btn--violet btn--full form__send" type="submit">Send message <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <p class="form__status" role="status" aria-live="polite"></p>
       </form>
     </div>

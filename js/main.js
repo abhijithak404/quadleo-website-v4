@@ -62,6 +62,110 @@
   /* ---------------------------------------------------------
      Services: rows fade up 16px as they enter; mockups start
      --------------------------------------------------------- */
+  /* ---------------------------------------------------------
+     Hero: flowing mesh gradient (WebGL). Drawn at reduced
+     resolution, paused off-screen, one still frame for reduced motion.
+     --------------------------------------------------------- */
+  const mesh = $('[data-mesh]');
+  if (mesh) {
+    const gl = mesh.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (gl) {
+      const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+      const fs = `precision mediump float;
+uniform vec2 r;uniform float t;uniform vec2 m;
+vec3 hash3(vec2 p){vec3 q=vec3(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9)));return fract(sin(q)*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+ float a=hash3(i).x,b=hash3(i+vec2(1,0)).x,c=hash3(i+vec2(0,1)).x,d=hash3(i+vec2(1,1)).x;
+ return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*noise(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
+ float s=t*.06;
+ vec2 q=vec2(fbm(p*.55+vec2(0.,s)),fbm(p*.55+vec2(5.2,1.3)-s));
+ vec2 w=vec2(fbm(p*.5+1.6*q+vec2(1.7,9.2)+s*.8),fbm(p*.5+1.6*q+vec2(8.3,2.8)-s*.6));
+ float f=smoothstep(.15,.85,fbm(p*.45+1.8*w+m*.12));
+ // a wide ribbon of light sweeping from the top centre down to the bottom right
+ float d=p.x+.62*p.y-.2+.16*sin(p.y*2.2+t*.13)+(w.x-.5)*.9;
+ float rib=exp(-d*d*4.2);
+ float core=exp(-pow(d+.06,2.)*22.);
+ float rib2=exp(-pow(d+.95,2.)*3.);
+ vec3 base=vec3(.03,.024,.1);
+ vec3 navy=vec3(.10,.08,.30);
+ vec3 violet=vec3(.45,.28,1.);
+ vec3 lilac=vec3(.62,.52,1.);
+ vec3 indigo=vec3(.26,.27,.80);
+ vec3 pink=vec3(.94,.38,.67);
+ vec3 col=mix(base,navy,f*.8);
+ col=mix(col,violet,rib*(.72+.28*f));
+ col=mix(col,lilac,core*.55*(.4+.6*f));
+ col=mix(col,indigo,rib2*.35*q.y);
+ col+=pink*.08*rib*smoothstep(.5,.85,q.x);
+ // a deep shadow pocket drifting through, as in the reference
+ float sh=smoothstep(.7,.2,length(p-vec2(-.55+.12*sin(t*.07),-.05+.1*cos(t*.05)))+(f-.5)*.4);
+ col*=1.-.6*sh;
+ col*=1.-.3*pow(length(uv-.5)*1.3,2.);
+ gl_FragColor=vec4(col,1.);
+}`;
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        gl.useProgram(prog);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'p');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't'), uM = gl.getUniformLocation(prog, 'm');
+        const scale = .5;
+        const size = () => {
+          const w = Math.max(2, Math.round(mesh.clientWidth * scale)), h = Math.max(2, Math.round(mesh.clientHeight * scale));
+          if (mesh.width !== w || mesh.height !== h) { mesh.width = w; mesh.height = h; gl.viewport(0, 0, w, h); }
+          gl.uniform2f(uR, w, h);
+        };
+        let mx = 0, my = 0, tx = 0, ty = 0, visible = true, raf = 0;
+        const t0 = performance.now() - 20000;
+        const draw = now => {
+          mx += (tx - mx) * .04; my += (ty - my) * .04;
+          gl.uniform1f(uT, (now - t0) / 1000);
+          gl.uniform2f(uM, mx, my);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+        const loop = now => { draw(now); raf = visible ? requestAnimationFrame(loop) : 0; };
+        size(); draw(performance.now()); mesh.classList.add('is-on');
+        addEventListener('resize', () => { size(); if (reduce) draw(performance.now()); });
+        if (!reduce) {
+          new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(mesh);
+          addEventListener('mousemove', e => { tx = e.clientX / innerWidth - .5; ty = .5 - e.clientY / innerHeight; }, { passive: true });
+        }
+      }
+    }
+  }
+
+  /* products: one panel open; hover (mouse), click or keyboard opens another */
+  const prodsEl = $('[data-prods]');
+  if (prodsEl) {
+    const prods = $$('[data-prod]');
+    const openProd = el => {
+      if (el.classList.contains('is-open')) return;
+      prods.forEach(p => { const on = p === el; p.classList.toggle('is-open', on); $('.prod__tab', p).setAttribute('aria-expanded', on); });
+    };
+    const sizeProds = () => {
+      const w = prodsEl.clientWidth, n = prods.length, gap = 12;
+      prodsEl.style.setProperty('--ow', ((w - gap * (n - 1)) * 5.4 / (5.4 + n - 1)).toFixed(0) + 'px');
+    };
+    sizeProds(); addEventListener('resize', sizeProds);
+    const fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+    let hoverT;
+    prods.forEach(p => {
+      $('.prod__tab', p).addEventListener('click', () => openProd(p));
+      p.addEventListener('mouseenter', () => { if (!fine.matches) return; clearTimeout(hoverT); hoverT = setTimeout(() => openProd(p), 90); });
+      p.addEventListener('mouseleave', () => clearTimeout(hoverT));
+    });
+  }
   const feats = $$('[data-feat]');
   const featIO = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); featIO.unobserve(e.target); }
@@ -115,7 +219,7 @@
   const form = $('#contact-form');
   if (form) {
     const status = $('.form__status', form);
-    const fields = $$('input:not([type=hidden]), textarea', form);
+    const fields = $$('input:not([type=hidden]):not([type=radio]), textarea', form);
     const msg = el => {
       if (el.validity.valueMissing) return 'Please fill this in.';
       if (el.type === 'email' && el.validity.typeMismatch) return 'Enter an email like name@company.com.';
@@ -155,7 +259,11 @@
   /* ---------------------------------------------------------
      Nav background (needed with or without motion)
      --------------------------------------------------------- */
-  const navState = () => nav.classList.toggle('is-scrolled', window.scrollY > 10);
+  const curtainEl = $('.curtain');
+  const navState = () => {
+    nav.classList.toggle('is-scrolled', window.scrollY > 10);
+    nav.classList.toggle('on-dark', !!curtainEl && curtainEl.getBoundingClientRect().top > 64);
+  };
   window.addEventListener('scroll', navState, { passive: true });
   navState();
 
@@ -168,7 +276,7 @@
   const heroCopy = $('[data-hero-copy]');
   const tech = $('[data-tech]');
   const prodSec = $('#products');
-  const pcards = $$('.pcard');
+  const pcards = $$('[data-prod]');
   const reveal = $('[data-lines]');
   const process = $('[data-process]');
   const trackFill = $('[data-track-fill]');
@@ -176,15 +284,6 @@
   const voices = $('[data-voices]');
   const qcols = $$('.qcol');
   const cta = $('[data-grow-card]');
-
-  // hero start geometry
-  let t0 = 0, l0 = 0;
-  const measureHero = () => {
-    const copyBottom = heroCopy.offsetTop + heroCopy.offsetHeight;
-    t0 = clamp(copyBottom + 40, vh * .42, vh * .8);
-    const cs = getComputedStyle(heroCopy);
-    l0 = heroCopy.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
-  };
 
   // paragraph → masked lines
   let lines = [];
@@ -219,13 +318,8 @@
   const frame = () => {
     const sy = window.scrollY;
 
-    /* hero: deck opens to full-bleed, image keeps zooming as the curtain arrives */
-    const hs = sy - hero.offsetTop;
-    const hp = easeInOut(clamp(hs / (vh * .95)));
-    hero.style.setProperty('--p', hp.toFixed(4));
-    hero.style.setProperty('--t', (t0 * (1 - hp)).toFixed(1) + 'px');
-    hero.style.setProperty('--l', (l0 * (1 - hp)).toFixed(1) + 'px');
-    hero.style.setProperty('--z', (1.18 - .16 * clamp(hs / (vh * 1.9))).toFixed(4));
+    /* hero: copy lifts and blurs away as the client strip slides over */
+    hero.style.setProperty('--p', clamp(sy / (vh * .7)).toFixed(4));
 
     /* tech: icons fly in around the big word */
     {
@@ -266,17 +360,18 @@
       qcols.forEach(c => c.style.setProperty('--qy', (p * 2 * +c.dataset.speed).toFixed(1) + 'px'));
     }
 
-    /* contact: card grows into place */
+    /* contact: card widens to fill the screen, then narrows as it leaves */
     {
       const r = cta.getBoundingClientRect();
-      const g = clamp((vh - r.top) / (vh * .75));
-      cta.style.setProperty('--g', (1 - easeOut(g)).toFixed(4));
+      const grow = clamp((vh - r.top) / (vh * .85));
+      const shrink = clamp((r.bottom - vh * .3) / (vh * .7));
+      cta.style.setProperty('--e', easeInOut(Math.min(grow, shrink)).toFixed(4));
     }
   };
 
   let queued = false;
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); }); } };
-  const layout = () => { vh = window.innerHeight; vw = window.innerWidth; measureHero(); buildLines(); frame(); };
+  const layout = () => { vh = window.innerHeight; vw = window.innerWidth; buildLines(); frame(); };
 
   window.addEventListener('scroll', request, { passive: true });
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
